@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LevelUp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>LevelUp</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#121626;--panel2:#191f32;--line:#272e45;--text:#f4f6ff;--muted:#929bb5;--purple:#9b7bff;--cyan:#5be3d0;--gold:#ffcf70;--green:#63e6a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#24204c 0%,var(--bg) 48%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom));}
+.app{max-width:560px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 20px}.brand{font-weight:900;letter-spacing:-.7px;font-size:23px}.brand span{color:var(--purple)}.date{color:var(--muted);font-size:12px}
+.hero{background:linear-gradient(135deg,#211b42,#171c31 65%,#102d35);border:1px solid #39345d;border-radius:25px;padding:21px;position:relative;overflow:hidden;box-shadow:0 16px 50px #0005}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#a18aff18;right:-65px;top:-75px}.hero-head{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:1.6px;color:#c5b8ff;font-weight:800}.level{font-size:13px;font-weight:800;background:#ffffff16;border:1px solid #ffffff20;border-radius:20px;padding:7px 11px}.level strong{color:#d2c4ff}.hero-main{display:flex;align-items:center;gap:18px;margin:19px 0 15px;position:relative;z-index:1}.level-number{font-size:66px;line-height:.95;font-weight:900;letter-spacing:-4px}.level-info{flex:1}.level-info h1{font-size:21px;margin:0 0 5px}.level-info p{margin:0;color:#c1c5d8;font-size:13px}.progress-wrap{position:relative;z-index:1}.progress-label{display:flex;justify-content:space-between;font-size:12px;color:#d4d2e7;margin-bottom:8px}.track{height:10px;background:#ffffff20;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:20px;transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 22px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px 10px}.stat .ico{font-size:17px}.stat b{display:block;font-size:21px;margin:6px 0 2px}.stat small{color:var(--muted);font-size:11px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:21px 2px 11px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.section-head span{font-size:11px;color:var(--muted)}
+.task-list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:12px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.task.done{opacity:.55}.task-icon{width:39px;height:39px;display:grid;place-items:center;background:var(--panel2);border-radius:12px;font-size:19px}.task-copy{flex:1;min-width:0}.task-copy b{display:block;font-size:13px}.task-copy small{color:var(--muted);font-size:11px}.xp{font-size:12px;font-weight:800;color:var(--cyan);white-space:nowrap}.complete{border:0;background:#28213f;color:#cfc1ff;border-radius:11px;padding:9px 11px;font-weight:800;font-size:12px}.complete:disabled{background:#1b2630;color:#71d8b0}
+.add-row{display:flex;gap:8px;margin-top:10px}.add-row input{min-width:0;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font-size:13px;outline:none}.add-row button,.primary{border:0;border-radius:12px;background:linear-gradient(135deg,#9b7bff,#6d61df);color:white;padding:0 15px;font-weight:800}
+.tabs{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b0e19ed;backdrop-filter:blur(20px);border-top:1px solid #252b40;display:flex;justify-content:center;z-index:5}.tabbar{display:grid;grid-template-columns:repeat(3,1fr);width:min(560px,100%);gap:6px}.tab{border:0;background:transparent;color:var(--muted);font-size:10px;padding:7px 4px;border-radius:12px}.tab span{display:block;font-size:19px;margin-bottom:3px}.tab.active{background:#211c3a;color:#d6caff}
+.page{display:none}.page.active{display:block}.achievement-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.achievement{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-height:120px}.achievement.locked{opacity:.45;filter:saturate(.4)}.achievement .medal{font-size:25px}.achievement b{display:block;font-size:13px;margin:9px 0 4px}.achievement small{color:var(--muted);font-size:11px}.chart-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:11px}.chart-card h3{margin:0 0 14px;font-size:14px}.bars{height:120px;display:flex;align-items:end;gap:8px;border-bottom:1px solid var(--line);padding:0 3px}.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px}.bar{width:100%;max-width:27px;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(0deg,#6758d7,#65dcca)}.bar-col small{font-size:9px;color:var(--muted)}.big-stat{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.big-stat:last-child{border:0}.big-stat span{color:var(--muted)}.empty{color:var(--muted);text-align:center;padding:24px 10px;font-size:13px}.toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%) translateY(20px);opacity:0;background:#252b42;border:1px solid #424b6b;padding:11px 16px;border-radius:13px;font-size:13px;transition:.25s;z-index:10;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}button{cursor:pointer}button:active{transform:scale(.97)}
+@media(min-width:520px){body{padding-top:25px}.hero{padding:25px}.level-number{font-size:76px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">LEVEL<span>UP</span> ⚡</div><div class="date" id="today"></div></header>
+<main>
+<section class="page active" id="home">
+<div class="hero">
+ <div class="hero-head"><div class="eyebrow">DEIN FORTSCHRITT</div><div class="level">LEVEL <strong id="levelPill">1</strong></div></div>
+ <div class="hero-main"><div class="level-number" id="levelBig">1</div><div class="level-info"><h1 id="rank">Rookie</h1><p>Jeder kleine Schritt zählt.</p></div></div>
+ <div class="progress-wrap"><div class="progress-label"><span id="xpLabel">0 / 100 XP</span><span id="nextLabel">Noch 100 XP bis Level 2</span></div><div class="track"><div class="fill" id="levelFill"></div></div></div>
+</div>
+<div class="stats">
+ <div class="stat"><div class="ico">⚡</div><b id="totalXp">0</b><small>Gesamt-XP</small></div>
+ <div class="stat"><div class="ico">🔥</div><b id="streak">0</b><small>Tage Streak</small></div>
+ <div class="stat"><div class="ico">🏆</div><b id="achievementCount">0</b><small>Erfolge</small></div>
+</div>
+<div class="section-head"><h2>Deine heutigen Quests</h2><span id="taskCount">0 erledigt</span></div>
+<div class="task-list" id="taskList"></div>
+<div class="add-row"><input id="taskInput" maxlength="45" placeholder="Eigene Quest hinzufügen …"><button id="addTask">＋</button></div>
+</section>
+<section class="page" id="achievements">
+<div class="section-head"><h2>Erfolge</h2><span id="achievementSummary">0 freigeschaltet</span></div>
+<div class="achievement-grid" id="achievementGrid"></div>
+</section>
+<section class="page" id="statsPage">
+<div class="section-head"><h2>Deine Statistiken</h2><span>Deine Entwicklung</span></div>
+<div class="chart-card"><h3>XP der letzten 7 Tage</h3><div class="bars" id="weeklyChart"></div></div>
+<div class="chart-card"><h3>Dein Überblick</h3>
+ <div class="big-stat"><span>Gesamt-XP</span><b id="sXp">0</b></div>
+ <div class="big-stat"><span>Abgeschlossene Quests</span><b id="sTasks">0</b></div>
+ <div class="big-stat"><span>Aktueller Streak</span><b id="sStreak">0 Tage</b></div>
+ <div class="big-stat"><span>Längster Streak</span><b id="sBest">0 Tage</b></div>
+ <div class="big-stat"><span>Aktuelles Level</span><b id="sLevel">1</b></div>
+</div>
+<button class="primary" id="resetBtn" style="padding:13px;width:100%;margin-top:5px;background:#3a2331">Fortschritt zurücksetzen</button>
+</section>
+</main>
+</div>
+<nav class="tabs"><div class="tabbar">
+<button class="tab active" data-page="home"><span>⚡</span>Quests</button>
+<button class="tab" data-page="achievements"><span>🏆</span>Erfolge</button>
+<button class="tab" data-page="statsPage"><span>📊</span>Stats</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const dateKey=d=>d.toLocaleDateString('en-CA');
+const defaultTasks=[
+ {id:'water',name:'Trink genug Wasser',icon:'💧',xp:15},
+ {id:'move',name:'Beweg dich 20 Minuten',icon:'🏃',xp:25},
+ {id:'learn',name:'Lerne etwas Neues',icon:'🧠',xp:25},
+ {id:'tidy',name:'Räume 10 Minuten auf',icon:'✨',xp:15},
+ {id:'read',name:'Lies 10 Seiten',icon:'📚',xp:20}
+];
+const achievements=[
+ {id:'first',icon:'🌱',name:'Erster Schritt',desc:'Schließe deine erste Quest ab',test:s=>s.completed>=1},
+ {id:'five',icon:'⚡',name:'Im Flow',desc:'Schließe 5 Quests ab',test:s=>s.completed>=5},
+ {id:'ten',icon:'🎯',name:'Zielstrebig',desc:'Schließe 10 Quests ab',test:s=>s.completed>=10},
+ {id:'level5',icon:'🚀',name:'Aufsteiger',desc:'Erreiche Level 5',test:s=>levelFor(s.xp)>=5},
+ {id:'streak3',icon:'🔥',name:'Drei Tage stark',desc:'Erreiche 3 Tage Streak',test:s=>s.bestStreak>=3},
+ {id:'streak7',icon:'👑',name:'Eine Woche',desc:'Erreiche 7 Tage Streak',test:s=>s.bestStreak>=7},
+ {id:'xp500',icon:'💎',name:'XP-Sammler',desc:'Sammle 500 XP',test:s=>s.xp>=500},
+ {id:'xp1000',icon:'🏅',name:'Elite',desc:'Sammle 1.000 XP',test:s=>s.xp>=1000}
+];
+const fresh=()=>({xp:0,completed:0,history:{},done:{},custom:[],streak:0,bestStreak:0,lastActive:null,unlocked:[]});
+let state;
+try{state=JSON.parse(localStorage.getItem('levelup-save'))||fresh()}catch(e){state=fresh()}
+function save(){localStorage.setItem('levelup-save',JSON.stringify(state))}
+function levelFor(xp){return Math.floor(xp/100)+1}
+function rankFor(l){return l>=25?'Legende':l>=15?'Meister':l>=10?'Champion':l>=5?'Profi':l>=3?'Fortgeschritten':'Rookie'}
+function allTasks(){return [...defaultTasks,...state.custom]}
+function updateStreak(){
+ const today=todayKey(); if(state.lastActive===today)return;
+ const y=new Date();y.setDate(y.getDate()-1);const yesterday=dateKey(y);
+ state.streak=state.lastActive===yesterday?state.streak+1:1;
+ state.bestStreak=Math.max(state.bestStreak,state.streak);state.lastActive=today;
+}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
+function checkAchievements(){
+ achievements.forEach(a=>{if(!state.unlocked.includes(a.id)&&a.test(state)){state.unlocked.push(a.id);toast('Erfolg freigeschaltet: '+a.name+'!')}})
+}
+function render(){
+ const level=levelFor(state.xp),within=state.xp%100;
+ $('levelPill').textContent=level;$('levelBig').textContent=level;$('rank').textContent=rankFor(level);
+ $('xpLabel').textContent=within+' / 100 XP';$('nextLabel').textContent='Noch '+(100-within)+' XP bis Level '+(level+1);
+ $('levelFill').style.width=within+'%';$('totalXp').textContent=state.xp;$('streak').textContent=state.streak;
+ $('achievementCount').textContent=state.unlocked.length;
+ const today=todayKey(),doneToday=state.done[today]||[];
+ $('taskCount').textContent=doneToday.length+' / '+allTasks().length+' erledigt';
+ $('taskList').innerHTML=allTasks().map(t=>{const done=doneToday.includes(t.id);return `<div class="task ${done?'done':''}"><div class="task-icon">${t.icon||'⭐'}</div><div class="task-copy"><b>${escapeHtml(t.name)}</b><small>${done?'Heute geschafft!':'Tägliche Quest'}</small></div><div class="xp">+${t.xp} XP</div><button class="complete" data-id="${t.id}" ${done?'disabled':''}>${done?'✓':'Erledigt'}</button></div>`}).join('');
+ $('achievementGrid').innerHTML=achievements.map(a=>{const unlocked=state.unlocked.includes(a.id);return `<div class="achievement ${unlocked?'':'locked'}"><div class="medal">${a.icon}</div><b>${a.name}</b><small>${unlocked?'Freigeschaltet':a.desc}</small></div>`}).join('');
+ $('achievementSummary').textContent=state.unlocked.length+' / '+achievements.length+' freigeschaltet';
+ $('sXp').textContent=state.xp;$('sTasks').textContent=state.completed;$('sStreak').textContent=state.streak+' Tage';$('sBest').textContent=state.bestStreak+' Tage';$('sLevel').textContent=level;
+ renderChart();save();
+}
+function renderChart(){
+ const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dateKey(d);days.push({k,label:['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()],xp:state.history[k]||0})}
+ const max=Math.max(50,...days.map(d=>d.xp));
+ $('weeklyChart').innerHTML=days.map(d=>`<div class="bar-col"><div class="bar" style="height:${Math.max(3,d.xp/max*100)}%" title="${d.xp} XP"></div><small>${d.label}</small></div>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('taskList').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-id]');if(!b)return;
+ const id=b.dataset.id,t=allTasks().find(x=>x.id===id);if(!t)return;
+ const today=todayKey();state.done[today]=state.done[today]||[];if(state.done[today].includes(id))return;
+ state.done[today].push(id);state.xp+=t.xp;state.completed++;state.history[today]=(state.history[today]||0)+t.xp;
+ updateStreak();checkAchievements();render();toast('+'+t.xp+' XP erhalten! ⚡');
+});
+$('addTask').addEventListener('click',()=>{
+ const name=$('taskInput').value.trim();if(!name)return;
+ state.custom.push({id:'c'+Date.now(),name,icon:'⭐',xp:20});$('taskInput').value='';render();toast('Neue Quest hinzugefügt!');
+});
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));
+}));
+$('resetBtn').addEventListener('click',()=>{if(confirm('Wirklich deinen gesamten LevelUp-Fortschritt löschen?')){state=fresh();render();toast('Fortschritt zurückgesetzt')}})
+$('today').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'2-digit',month:'short'}).format(new Date());
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
